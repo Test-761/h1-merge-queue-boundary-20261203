@@ -10,6 +10,7 @@ jobs:
       - name: Check only the synthetic merge-group marker
         run: |
           if [ "$GITHUB_EVENT_NAME" = merge_group ] && [ -f h1-queue-fail.txt ]; then
+            sleep 25
             echo H1_QUEUE_GATE_INTENTIONAL_FAILURE
             exit 1
           fi
