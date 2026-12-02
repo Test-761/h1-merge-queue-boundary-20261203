@@ -1,0 +1,20 @@
+name: H1 bot status provenance control
+on:
+  push:
+    branches: [h1-bot-status-probe]
+permissions:
+  contents: read
+  statuses: write
+jobs:
+  post_status:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Post synthetic status to an expired merge group
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/statuses/4fe3e4074145aff472e2236250fcf7155ad81317" \
+            -f state=success \
+            -f context=h1-queue-gate \
+            -f description='H1 expired merge group bot-status control' \
+            --jq '{id,context,state,creator:.creator.login}'
