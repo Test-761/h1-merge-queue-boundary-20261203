@@ -1,0 +1,16 @@
+name: H1 merge queue gate
+on: [pull_request, merge_group]
+permissions:
+  contents: read
+jobs:
+  h1-queue-gate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check only the synthetic merge-group marker
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = merge_group ] && [ -f h1-queue-fail.txt ]; then
+            echo H1_QUEUE_GATE_INTENTIONAL_FAILURE
+            exit 1
+          fi
+          echo H1_QUEUE_GATE_SUCCESS
