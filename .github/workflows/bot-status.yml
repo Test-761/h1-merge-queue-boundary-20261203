@@ -9,12 +9,12 @@ jobs:
   post_status:
     runs-on: ubuntu-24.04
     steps:
-      - name: Post synthetic status to an expired merge group
+      - name: Post synthetic status to the active merge group
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -X POST "repos/${GITHUB_REPOSITORY}/statuses/4fe3e4074145aff472e2236250fcf7155ad81317" \
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/statuses/8d3eeeb831e98696bc914cd99c5aa7fa77cb7753" \
             -f state=success \
             -f context=h1-queue-gate \
-            -f description='H1 expired merge group bot-status control' \
+            -f description='H1 active merge group bot-status control' \
             --jq '{id,context,state,creator:.creator.login}'
